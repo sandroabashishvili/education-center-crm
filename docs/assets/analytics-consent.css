@@ -3,19 +3,22 @@
 
 .consent-banner {
   position: fixed;
-  right: 18px;
-  bottom: 18px;
+  inset: auto 18px 18px auto;
   z-index: 1000;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: 22px;
   width: min(720px, calc(100% - 36px));
+  max-width: none;
+  margin: 0;
   padding: 20px;
   border: 1px solid rgb(255 255 255 / 16%);
   border-radius: 18px;
   background: #0d2c23;
   color: #f2f8f5;
   box-shadow: 0 22px 60px rgb(0 0 0 / 30%);
+}
+.consent-banner[open] {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 22px;
 }
 
 .consent-banner p { margin: 6px 0 0; color: #c8d8d1; line-height: 1.55; }
@@ -270,7 +273,7 @@
 }
 
 @media (max-width: 700px) {
-  .consent-banner { grid-template-columns: 1fr; }
+  .consent-banner[open] { grid-template-columns: 1fr; }
   .consent-actions { flex-wrap: wrap; }
   .consent-button { flex: 1 1 150px; }
 }

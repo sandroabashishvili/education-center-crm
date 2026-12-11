@@ -6,6 +6,7 @@
   const productionHost = "sandro-abashishvili.de";
   document.documentElement.dataset.analyticsConsentMode = "basic";
   let banner = null;
+  let lastTrigger = null;
   let analyticsLoaded = false;
 
   function readConsent() {
@@ -64,16 +65,21 @@
       setConsent("denied");
       removeAnalyticsCookies();
     }
+    if (banner?.open) banner.close();
     banner?.remove();
     banner = null;
+    if (lastTrigger?.isConnected) {
+      lastTrigger.focus();
+      lastTrigger = null;
+    }
   }
 
-  function showBanner() {
+  function showBanner(trigger = null) {
+    lastTrigger = trigger;
+    if (banner?.open) banner.close();
     banner?.remove();
-    banner = document.createElement("aside");
+    banner = document.createElement("dialog");
     banner.className = "consent-banner";
-    banner.setAttribute("role", "dialog");
-    banner.setAttribute("aria-modal", "true");
     banner.setAttribute("aria-labelledby", "consent-title");
     banner.innerHTML = `
       <div>
@@ -89,7 +95,9 @@
       if (button) saveConsent(button.dataset.consent);
     });
     document.body.appendChild(banner);
-    banner.querySelector('[data-consent="denied"]')?.focus();
+    if (typeof banner.show === "function") banner.show();
+    else banner.setAttribute("open", "");
+    if (trigger) banner.querySelector('[data-consent="denied"]')?.focus({ preventScroll: true });
   }
 
   function setupDemoAccountMenu() {
@@ -133,8 +141,9 @@
   if (consent === "granted") loadAnalytics();
   if (consent !== "granted" && consent !== "denied") showBanner();
   document.addEventListener("click", (event) => {
-    if (!event.target.closest("[data-consent-settings]")) return;
+    const trigger = event.target.closest("[data-consent-settings]");
+    if (!trigger) return;
     event.preventDefault();
-    showBanner();
+    showBanner(trigger);
   });
 })();
