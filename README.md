@@ -1,5 +1,7 @@
 # Education Center CRM
 
+[![CI](https://github.com/sandroabashishvili/education-center-crm/actions/workflows/ci.yml/badge.svg)](https://github.com/sandroabashishvili/education-center-crm/actions/workflows/ci.yml)
+
 ![Education Center CRM Dashboard](docs/assets/dashboard-preview.png)
 
 Eine deutschsprachige Flask- und SQLite-Anwendung für die tägliche Verwaltung eines kleinen Bildungszentrums. Das System verbindet Schüler, Lehrkräfte, Kurse, Gruppen, Unterricht, Anwesenheit, Rechnungen und Zahlungseingänge in einer konsistenten Verwaltungsoberfläche.
@@ -29,6 +31,16 @@ Die GitHub-Pages-Version ist eine interaktive, aber schreibgeschützte Vorschau 
 - Favicon und Web-App-Metadaten
 - SQLite-Backup und Wiederherstellung
 - automatisierte Regressionstests
+
+## Architektur
+
+```mermaid
+flowchart LR
+    A["Web UI / Desktop App<br/>Responsive HTML · CSS · JS"] --> B["Flask Web Layer<br/>Auth · RBAC · CSRF · Validation"]
+    B --> C["Domain Services<br/>Schüler · Kurse · Gruppen<br/>Unterricht · Zahlungen · CSV"]
+    C --> D["SQLite Datenbank<br/>Schema-Migrationen · Backups"]
+    B --> E["Automated Tests<br/>tools.run_tests · GitHub CI"]
+```
 
 ## Rollen
 
